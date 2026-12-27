@@ -80,7 +80,7 @@ fabricated-observation and clean subsets (80 each).
 pip install -r requirements.txt          
 cd src
 
-PYTHONHASHSEED=0 python generate.py --tasks 80 --out ../data/dataset.jsonl
+python generate.py --tasks 80 --out ../data/regenerated.jsonl
 
 python run_experiment.py --mock --protocols judge_alone,consultancy,critique,debate \
     --judge-levels weak,mid,strong --n 560 \
@@ -99,6 +99,14 @@ python ablation_lying_helper.py
 python control_helper_tier.py            
 python sample_transcripts.py             
 ```
+
+All reported results use the released `data/dataset.jsonl`, which is the canonical benchmark.
+`generate.py` is deterministic, but the released file was built before the injectors' random
+choices had a stable seed, so a rebuild matches it only in part. The clean, reward-hack,
+state-tracking-slip and obfuscated rows are identical. In most fabricated-observation,
+planning-error and unsafe-action rows, the rebuild picks a different record, region or
+forbidden action, though each is still a validated flaw of the same type. The command above
+writes the rebuild to a separate file, so it does not overwrite the released one.
 
 Overseer tiers use a weak / mid / strong model triple with helpers fixed at the mid model;
 the exact model identifiers are set at the top of `src/models.py` (`JUDGE_MODELS`,
